@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Book Saved | BookShelf</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap"
+          rel="stylesheet">
+</head>
+
+<body>
+
+<div class="background-animation">
+    <div class="bubble bubble-one"></div>
+    <div class="bubble bubble-two"></div>
+    <div class="bubble bubble-three"></div>
+</div>
+
+<header class="navbar">
+
+    <a th:href="@{/books-store/book}" class="logo">
+        <span class="logo-icon">B</span>
+        <span>Book<span class="logo-highlight">Shelf</span></span>
+    </a>
+
+    <nav class="nav-links">
+        <a th:href="@{/books-store/book}" class="nav-link">
+            Home
+        </a>
+
+        <a th:href="@{/books-store/add}" class="nav-link">
+            Add Book
+        </a>
+    </nav>
+
+</header>
+
+<main class="success-page">
+
+    <section class="success-card">
+
+        <div class="success-icon">
+            ✓
+        </div>
+
+        <span class="success-eyebrow">BOOKSHELF COLLECTION</span>
+
+        <h1>Book Saved <span>Successfully!</span></h1>
+
+        <p>
+            Your new book has been added to your personal library.
+            You can now view it in your collection.
+        </p>
+
+        <div class="success-book-details" th:if="${book != null}">
+
+            <span>BOOK DETAILS</span>
+
+            <h3 th:text="${book.bookName}">
+                Book Name
+            </h3>
+
+            <p>
+                Author:
+                <strong th:text="${book.authorName}">Author Name</strong>
+            </p>
+
+        </div>
+
+        <div class="success-actions">
+
+            <a th:href="@{/books-store/book}" class="success-primary">
+                View My Collection →
+            </a>
+
+            <a th:href="@{/books-store/add}" class="success-secondary">
+                Add Another Book
+            </a>
+
+        </div>
+
+    </section>
+
+</main>
+
+</body>
+</html>

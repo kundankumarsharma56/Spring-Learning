@@ -1,0 +1,228 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Add Book | BookShelf</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap"
+          rel="stylesheet">
+</head>
+
+<body>
+
+<div class="background-animation">
+    <div class="bubble bubble-one"></div>
+    <div class="bubble bubble-two"></div>
+    <div class="bubble bubble-three"></div>
+    <div class="bubble bubble-four"></div>
+</div>
+
+<!-- Navigation -->
+<header class="navbar">
+
+    <a th:href="@{/books-store/book}" class="logo">
+        <span class="logo-icon">B</span>
+        <span>Book<span class="logo-highlight">Shelf</span></span>
+    </a>
+
+    <nav class="nav-links">
+        <a th:href="@{/books-store/book}" class="nav-link">
+            <span class="nav-icon">⌂</span>
+            Home
+        </a>
+
+        <a th:href="@{/books-store/add}" class="nav-link active">
+            <span class="nav-icon">＋</span>
+            Add Book
+        </a>
+    </nav>
+
+</header>
+
+<main class="form-page">
+
+    <!-- Page Heading -->
+    <section class="form-heading">
+
+        <span class="eyebrow">EXPAND YOUR COLLECTION</span>
+
+        <h1>
+            Add a New
+            <span class="form-gradient-text">Book.</span>
+        </h1>
+
+        <p>
+            Every great library starts with a single book.
+            Add your book details below.
+        </p>
+
+    </section>
+
+    <!-- Form Card -->
+    <section class="form-card">
+
+        <div class="form-card-header">
+
+            <div class="form-icon">▤</div>
+
+            <div>
+                <h2>Book Information</h2>
+                <p>Enter the details of your book.</p>
+            </div>
+
+        </div>
+
+        <form th:action="@{/books-store/bookdata}"
+              th:object="${booksDto}"
+              method="post"
+              enctype="multipart/form-data">
+
+            <!-- Book Name -->
+            <div class="form-group">
+
+                <label for="bookName">
+                    Book Name <span class="required">*</span>
+                </label>
+
+                <input type="text"
+                       id="bookName"
+                       th:field="*{bookName}"
+                       placeholder="e.g. Effective Java"
+                       maxlength="150"
+                       autocomplete="off"
+                       required>
+
+            </div>
+
+            <!-- Author Name -->
+            <div class="form-group">
+
+                <label for="authorName">
+                    Author Name <span class="required">*</span>
+                </label>
+
+                <input type="text"
+                       id="authorName"
+                       th:field="*{authorName}"
+                       placeholder="e.g. Joshua Bloch"
+                       maxlength="100"
+                       autocomplete="off"
+                       required>
+
+            </div>
+
+            <!-- Price -->
+            <div class="form-group">
+
+                <label for="bookPrice">
+                    Book Price (₹) <span class="required">*</span>
+                </label>
+
+                <div class="price-input-wrapper">
+                    <span class="price-prefix">₹</span>
+
+                    <input type="number"
+                           id="bookPrice"
+                           th:field="*{bookPrice}"
+                           placeholder="Enter book price"
+                           min="0.01"
+                           step="0.01"
+                           required>
+                </div>
+
+            </div>
+
+            <!-- Description -->
+            <div class="form-group">
+
+                <label for="bookDescription">
+                    Book Description <span class="required">*</span>
+                </label>
+
+                <textarea id="bookDescription"
+                          th:field="*{bookDescription}"
+                          placeholder="Write a short description about this book..."
+                          maxlength="2000"
+                          rows="5"
+                          required></textarea>
+
+                <span class="field-hint">
+                    Maximum 2000 characters.
+                </span>
+
+            </div>
+
+            <!-- Book Image -->
+            <div class="form-group">
+
+                <label for="bookImg">
+                    Book Cover Image <span class="required">*</span>
+                </label>
+
+                <div class="upload-area">
+
+                    <div class="upload-icon">↑</div>
+
+                    <div class="upload-content">
+                        <strong>Choose a book cover image</strong>
+                        <span>JPG, PNG or WEBP format</span>
+                    </div>
+
+                    <input type="file"
+                           id="bookImg"
+                           th:field="*{bookImg}"
+                           accept="image/jpeg,image/png,image/webp"
+                           required>
+
+                </div>
+
+                <span class="field-hint">
+                    Select an image from your device.
+                </span>
+
+            </div>
+
+            <!-- Form Actions -->
+            <div class="form-actions">
+
+                <a th:href="@{/books-store/book}"
+                   class="cancel-button">
+                    Cancel
+                </a>
+
+                <button type="submit"
+                        class="submit-button">
+                    Save Book
+                    <span>→</span>
+                </button>
+
+            </div>
+
+        </form>
+
+        <!-- Information -->
+        <div class="form-note">
+            <span class="note-info-icon">i</span>
+            Book ID will be generated automatically.
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+    <footer class="form-footer">
+        <p>© 2026 BookShelf. Your personal library management system.</p>
+        <span>Built with Spring Boot and Thymeleaf</span>
+    </footer>
+
+</main>
+
+</body>
+</html>

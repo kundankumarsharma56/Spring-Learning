@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="Encoding">
+    <file url="file://$PROJECT_DIR$/01_Assignment_SpringDataJpa/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/Digital-Evidence-Project/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/Digital-Evidence/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/HospitalManagementSystem/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/MVC_01/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/RestAPI_MVC/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/SpringAnnotations/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/SpringAnnotations/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/SpringBeanLifeCycle/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/SpringBeanLifeCycle/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/SpringBeans/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/SpringBeans/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/SpringMVC/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/SpringWeb/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/Stock/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/springDataJpa/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/springDataJpa/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/student-enquiry-WebMvc/src/main/java" charset="UTF-8" />
+  </component>
+</project>

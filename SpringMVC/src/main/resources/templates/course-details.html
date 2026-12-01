@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Selected Course Details</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="logo">Course<span>Connect</span></div>
+</header>
+
+<main class="main-container">
+
+    <section class="hero">
+        <span class="tag">ENQUIRY DETAILS</span>
+
+        <h1>Your Selected <span>Course</span></h1>
+
+        <p>Review your enquiry and selected course information.</p>
+    </section>
+
+    <!-- STUDENT INFORMATION -->
+
+    <section class="details-card">
+
+        <div class="section-heading">
+            <h2>Student Information</h2>
+            <p>Your submitted enquiry information.</p>
+        </div>
+
+        <div class="details-grid">
+
+            <div class="detail-item">
+                <span>Student Name</span>
+                <strong th:text="${enquiry.name}"></strong>
+            </div>
+
+            <div class="detail-item">
+                <span>Email Address</span>
+                <strong th:text="${enquiry.emailId}"></strong>
+            </div>
+
+            <div class="detail-item">
+                <span>Phone Number</span>
+                <strong th:text="${enquiry.phoneNumber}"></strong>
+            </div>
+
+            <div class="detail-item">
+                <span>Gender</span>
+                <strong th:text="${enquiry.gender}"></strong>
+            </div>
+
+            <div class="detail-item">
+                <span>Last Education</span>
+                <strong th:text="${enquiry.lastEducation}"></strong>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- COURSE INFORMATION -->
+
+    <section class="details-card course-details-card">
+
+        <div class="section-heading">
+            <h2>Selected Course Information</h2>
+            <p>Course information retrieved from our database.</p>
+        </div>
+
+        <div class="course-title">
+            <h2 th:text="${enquiry.course.courseName}">
+                Course Name
+            </h2>
+        </div>
+
+        <div class="details-grid">
+
+            <div class="detail-item">
+                <span>Starting Date</span>
+
+                <strong th:text="${#temporals.format(
+                    enquiry.courseSchedule.startDate,
+                    'dd MMM yyyy'
+                )}"></strong>
+            </div>
+
+            <div class="detail-item">
+                <span>Available Timing</span>
+
+                <strong th:text="${enquiry.courseSchedule.timing}"></strong>
+            </div>
+
+            <div class="detail-item">
+                <span>Course Mode</span>
+
+                <strong th:text="${enquiry.courseSchedule.mode}"></strong>
+            </div>
+
+            <div class="detail-item"
+                 th:if="${enquiry.courseSchedule.mode == 'On-site'}">
+
+                <span>Preferred Location</span>
+
+                <strong th:text="${enquiry.preferredLocation}"></strong>
+            </div>
+
+            <div class="detail-item">
+                <span>Course Amount</span>
+
+                <strong class="amount"
+                        th:text="'₹ ' + ${enquiry.course.coursePrice}">
+                </strong>
+            </div>
+
+        </div>
+
+        <div class="description-section">
+
+            <h3>Course Description</h3>
+
+            <p th:text="${enquiry.course.courseDescription}">
+                Course description will appear here.
+            </p>
+
+        </div>
+
+        <div class="description-section">
+
+            <h3>Prerequisites Before Enrolment</h3>
+
+            <p th:text="${enquiry.course.prerequisites}">
+                Course prerequisites will appear here.
+            </p>
+
+        </div>
+
+    </section>
+
+    <div class="bottom-actions">
+
+        <a th:href="@{/}" class="secondary-button">
+            Back to Enquiry Page
+        </a>
+
+    </div>
+
+</main>
+
+<footer>
+    © 2026 CourseConnect | Course Enquiry Management System
+</footer>
+
+</body>
+</html>

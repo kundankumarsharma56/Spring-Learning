@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CompilerConfiguration">
+    <annotationProcessing>
+      <profile default="true" name="Default" enabled="true" />
+      <profile name="Maven default annotation processors profile" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <module name="SpringBeans" />
+        <module name="SpringAnnotations" />
+        <module name="SpringWeb" />
+        <module name="SpringBeanLifeCycle" />
+        <module name="Stock" />
+      </profile>
+      <profile name="Annotation profile for SpringMVC" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <processorPath useClasspath="false">
+          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.48/lombok-1.18.48.jar" />
+          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.48/lombok-1.18.48.jar" />
+        </processorPath>
+        <module name="SpringMVC" />
+        <module name="RestAPI_MVC" />
+      </profile>
+      <profile name="Annotation profile for springDataJpa" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <processorPath useClasspath="false">
+          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.46/lombok-1.18.46.jar" />
+          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.46/lombok-1.18.46.jar" />
+        </processorPath>
+        <module name="springDataJpa" />
+        <module name="01_Assignment_SpringDataJpa" />
+      </profile>
+      <profile name="Annotation profile for MVC_01" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <processorPath useClasspath="false">
+          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.48/lombok-1.18.48.jar" />
+        </processorPath>
+        <module name="MVC_01" />
+      </profile>
+    </annotationProcessing>
+    <bytecodeTargetLevel>
+      <module name="Digital-Evidence" target="21" />
+      <module name="Digital-Evidence-Project" target="21" />
+      <module name="HospitalManagementSystem" target="21" />
+      <module name="SpringDataJpa" target="21" />
+      <module name="student-enquiry-WebMvc" target="21" />
+    </bytecodeTargetLevel>
+  </component>
+  <component name="JavacSettings">
+    <option name="ADDITIONAL_OPTIONS_OVERRIDE">
+      <module name="01_Assignment_SpringDataJpa" options="-parameters" />
+      <module name="Digital-Evidence" options="-parameters" />
+      <module name="Digital-Evidence-Project" options="-parameters" />
+      <module name="HospitalManagementSystem" options="-parameters" />
+      <module name="MVC_01" options="-parameters" />
+      <module name="RestAPI_MVC" options="-parameters" />
+      <module name="SpringDataJpa" options="-parameters" />
+      <module name="SpringMVC" options="-parameters" />
+      <module name="SpringWeb" options="-parameters" />
+      <module name="Stock" options="-parameters" />
+      <module name="springDataJpa" options="-parameters" />
+      <module name="student-enquiry-WebMvc" options="-parameters" />
+    </option>
+  </component>
+</project>

@@ -1,6 +1,37 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
-  <component name="KubernetesApiProvider"><![CDATA[{}]]></component>
+  <component name="ExternalStorageConfigurationManager" enabled="true" />
+  <component name="KubernetesApiProvider">{}</component>
+  <component name="MavenProjectsManager">
+    <option name="originalFiles">
+      <list>
+        <option value="$PROJECT_DIR$/SpringAnnotations/pom.xml" />
+        <option value="$PROJECT_DIR$/SpringBeans/pom.xml" />
+        <option value="$PROJECT_DIR$/SpringBeanLifeCycle/pom.xml" />
+        <option value="$PROJECT_DIR$/SpringWeb/pom.xml" />
+        <option value="$PROJECT_DIR$/SpringDataJpa/pom.xml" />
+        <option value="$PROJECT_DIR$/01_Assignment_SpringDataJpa/pom.xml" />
+        <option value="$PROJECT_DIR$/springDataJpa/pom.xml" />
+        <option value="$PROJECT_DIR$/Digital-Evidence-Project/pom.xml" />
+        <option value="$PROJECT_DIR$/Digital-Evidence/pom.xml" />
+        <option value="$PROJECT_DIR$/student-enquiry-WebMvc/pom.xml" />
+        <option value="$PROJECT_DIR$/HospitalManagementSystem/pom.xml" />
+        <option value="$PROJECT_DIR$/SpringMVC/pom.xml" />
+        <option value="$PROJECT_DIR$/RestAPI_MVC/pom.xml" />
+        <option value="$PROJECT_DIR$/MVC_01/pom.xml" />
+        <option value="$PROJECT_DIR$/Stock/pom.xml" />
+      </list>
+    </option>
+    <option name="ignoredFiles">
+      <set>
+        <option value="$PROJECT_DIR$/Digital-Evidence-Project/pom.xml" />
+        <option value="$PROJECT_DIR$/Digital-Evidence/pom.xml" />
+        <option value="$PROJECT_DIR$/HospitalManagementSystem/pom.xml" />
+        <option value="$PROJECT_DIR$/SpringDataJpa/pom.xml" />
+        <option value="$PROJECT_DIR$/student-enquiry-WebMvc/pom.xml" />
+      </set>
+    </option>
+  </component>
   <component name="ProjectRootManager" version="2" languageLevel="JDK_21" default="true" project-jdk-name="21" project-jdk-type="JavaSDK">
     <output url="file://$PROJECT_DIR$/out" />
   </component>

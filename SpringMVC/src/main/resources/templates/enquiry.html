@@ -1,0 +1,415 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Course Enquiry</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="logo">Course<span>Connect</span></div>
+    <nav>
+        <a th:href="@{/}">Enquiry</a>
+    </nav>
+</header>
+
+<main class="main-container">
+
+    <section class="hero">
+        <span class="tag">STUDENT REGISTRATION</span>
+
+        <h1>Course <span>Enquiry Form</span></h1>
+
+        <p>Enter your details and choose your preferred course schedule.</p>
+    </section>
+
+    <section class="form-card enquiry-card">
+
+        <form th:action="@{/submit-enquiry}"
+              th:object="${studentData}"
+              method="post"
+              id="enquiryForm">
+
+            <!-- PERSONAL INFORMATION -->
+
+            <div class="form-section">
+
+                <div class="section-heading">
+                    <h2>01. Personal Information</h2>
+                    <p>Please provide your personal details.</p>
+                </div>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="name">Full Name *</label>
+
+                        <input type="text"
+                               id="name"
+                               th:field="*{name}"
+                               placeholder="Enter your name"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="emailId">Email Address *</label>
+
+                        <input type="email"
+                               id="emailId"
+                               th:field="*{emailId}"
+                               placeholder="Enter your email"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phoneNumber">Phone Number *</label>
+
+                        <input type="tel"
+                               id="phoneNumber"
+                               th:field="*{phoneNumber}"
+                               placeholder="Enter phone number"
+                               pattern="[0-9]{10}"
+                               maxlength="10"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="gender">Gender *</label>
+
+                        <select id="gender"
+                                th:field="*{gender}"
+                                required>
+
+                            <option value="">Select Gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+
+                        </select>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="lastEducation">Last Education *</label>
+
+                        <select id="lastEducation"
+                                th:field="*{lastEducation}"
+                                required>
+
+                            <option value="">Select Education</option>
+                            <option value="10th">10th</option>
+                            <option value="12th">12th</option>
+                            <option value="Diploma">Diploma</option>
+                            <option value="Graduation">Graduation</option>
+                            <option value="Post Graduation">Post Graduation</option>
+                            <option value="Other">Other</option>
+
+                        </select>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="section-divider"></div>
+
+            <!-- COURSE INFORMATION -->
+
+            <div class="form-section">
+
+                <div class="section-heading">
+                    <h2>02. Course Information</h2>
+                    <p>Select your preferred course and schedule.</p>
+                </div>
+
+                <div class="form-grid">
+
+                    <div class="form-group full-width">
+                        <label for="courseId">Choose Course *</label>
+
+                        <select id="courseId"
+                                name="courseId"
+                                required>
+
+                            <option value="">Select a Course</option>
+
+                            <option th:each="c : ${courses}"
+                                    th:value="${c.courseId}"
+                                    th:text="${c.courseName}">
+                            </option>
+
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="mode">Course Mode *</label>
+
+                        <select id="mode"
+                                name="mode"
+                                required>
+
+                            <option value="">Select Mode</option>
+                            <option value="Online">Online</option>
+                            <option value="On-site">On-site</option>
+
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="startDate">Starting Date *</label>
+
+                        <select id="startDate" disabled required>
+
+                            <option value="">Select Course and Mode First</option>
+
+                        </select>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="timing">Available Timing *</label>
+
+                        <select id="timing" disabled required>
+
+                            <option value="">Select Starting Date First</option>
+
+                        </select>
+                    </div>
+
+                    <input type="hidden"
+                           id="scheduleId"
+                           name="scheduleId">
+
+                    <!-- LOCATION: ONLY FOR ON-SITE -->
+
+                    <div class="form-group full-width"
+                         id="locationGroup"
+                         style="display:none;">
+
+                        <label for="preferredLocation">
+                            Preferred Location *
+                        </label>
+
+                        <input type="text"
+                               id="preferredLocation"
+                               th:field="*{preferredLocation}"
+                               placeholder="Enter your preferred location">
+
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="form-actions">
+
+                <button type="submit" class="submit-btn">
+                    Submit Enquiry →
+                </button>
+
+            </div>
+
+        </form>
+
+    </section>
+
+</main>
+
+<footer>
+    © 2026 CourseConnect | Course Enquiry Management System
+</footer>
+
+<script>
+
+    const courseSelect = document.getElementById("courseId");
+    const modeSelect = document.getElementById("mode");
+    const dateSelect = document.getElementById("startDate");
+    const timingSelect = document.getElementById("timing");
+    const scheduleId = document.getElementById("scheduleId");
+
+    const locationGroup = document.getElementById("locationGroup");
+    const locationInput = document.getElementById("preferredLocation");
+
+    const enquiryForm = document.getElementById("enquiryForm");
+
+    let availableSchedules = [];
+
+    function resetSchedules() {
+
+        availableSchedules = [];
+
+        dateSelect.innerHTML =
+            '<option value="">No dates available</option>';
+
+        timingSelect.innerHTML =
+            '<option value="">Select Starting Date First</option>';
+
+        dateSelect.disabled = true;
+        timingSelect.disabled = true;
+
+        scheduleId.value = "";
+    }
+
+    async function loadSchedules() {
+
+        resetSchedules();
+
+        const courseId = courseSelect.value;
+        const mode = modeSelect.value;
+
+        if (!courseId || !mode) {
+            return;
+        }
+
+        dateSelect.innerHTML =
+            '<option value="">Loading dates...</option>';
+
+        try {
+
+            const url =
+                '/api/courses/' + encodeURIComponent(courseId) +
+                '/schedules?mode=' + encodeURIComponent(mode);
+
+            const response = await fetch(url);
+
+            if (!response.ok) {
+                throw new Error("Unable to load schedules");
+            }
+
+            availableSchedules = await response.json();
+
+            dateSelect.innerHTML =
+                '<option value="">Select Starting Date</option>';
+
+            const uniqueDates = [
+                ...new Set(
+                    availableSchedules.map(s => s.startDate)
+                )
+            ];
+
+            uniqueDates.forEach(date => {
+
+                const option = document.createElement("option");
+
+                option.value = date;
+                option.textContent = date;
+
+                dateSelect.appendChild(option);
+
+            });
+
+            if (uniqueDates.length === 0) {
+
+                dateSelect.innerHTML =
+                    '<option value="">No dates available for this selection</option>';
+
+                return;
+            }
+
+            dateSelect.disabled = false;
+
+        } catch (error) {
+
+            resetSchedules();
+
+            dateSelect.innerHTML =
+                '<option value="">Unable to load schedules</option>';
+
+            console.error(error);
+
+        }
+    }
+
+    function loadTimings() {
+
+        timingSelect.innerHTML =
+            '<option value="">Select Timing</option>';
+
+        scheduleId.value = "";
+
+        const selectedDate = dateSelect.value;
+
+        if (!selectedDate) {
+
+            timingSelect.disabled = true;
+            return;
+        }
+
+        const matchingSchedules = availableSchedules.filter(
+            s => s.startDate === selectedDate
+        );
+
+        matchingSchedules.forEach(schedule => {
+
+            const option = document.createElement("option");
+
+            option.value = schedule.timing;
+            option.textContent = schedule.timing;
+
+            timingSelect.appendChild(option);
+
+        });
+
+        timingSelect.disabled = false;
+    }
+
+    function updateScheduleId() {
+
+        const selectedDate = dateSelect.value;
+        const selectedTiming = timingSelect.value;
+
+        const selectedSchedule = availableSchedules.find(
+            s => s.startDate === selectedDate &&
+                s.timing === selectedTiming
+        );
+
+        scheduleId.value = selectedSchedule
+            ? selectedSchedule.scheduleId
+            : "";
+    }
+
+    function updateLocationVisibility() {
+
+        const isOnsite = modeSelect.value === "On-site";
+
+        locationGroup.style.display = isOnsite ? "block" : "none";
+
+        locationInput.required = isOnsite;
+
+        if (!isOnsite) {
+            locationInput.value = "";
+        }
+    }
+
+    courseSelect.addEventListener("change", loadSchedules);
+
+    modeSelect.addEventListener("change", () => {
+        updateLocationVisibility();
+        loadSchedules();
+    });
+
+    dateSelect.addEventListener("change", loadTimings);
+
+    timingSelect.addEventListener("change", updateScheduleId);
+
+    enquiryForm.addEventListener("submit", function(event) {
+
+        updateScheduleId();
+
+        if (!scheduleId.value) {
+
+            event.preventDefault();
+
+            alert("Please select an available starting date and timing.");
+
+        }
+
+    });
+
+</script>
+
+</body>
+</html>

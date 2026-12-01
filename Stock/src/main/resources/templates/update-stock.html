@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Update Stock</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+</head>
+
+<body>
+
+<div class="container form-container">
+
+    <div class="form-title">
+
+        <h1>Update Stock</h1>
+
+        <p>Modify your existing stock information.</p>
+
+    </div>
+
+    <form th:action="@{/stock-v1/update-data}"
+          th:object="${stockDto}"
+          method="post">
+
+        <!-- Hidden Stock ID -->
+        <input type="hidden" th:field="*{stockId}">
+
+        <!-- Stock Name -->
+        <div class="form-group">
+
+            <label>Stock Name</label>
+
+            <input type="text"
+                   th:field="*{stockName}"
+                   placeholder="Enter stock name"
+                   required
+                   maxlength="150">
+
+        </div>
+
+        <!-- Description -->
+        <div class="form-group">
+
+            <label>Stock Description</label>
+
+            <textarea th:field="*{stockDescription}"
+                      placeholder="Enter stock description"
+                      required></textarea>
+
+        </div>
+
+        <!-- Price -->
+        <div class="form-group">
+
+            <label>Stock Price (₹)</label>
+
+            <input type="number"
+                   th:field="*{stockPrice}"
+                   placeholder="Enter stock price"
+                   min="0"
+                   step="0.01"
+                   required>
+
+        </div>
+
+        <!-- Buttons -->
+        <div class="form-actions">
+
+            <button type="submit" class="btn btn-cyan">
+                Update Stock
+            </button>
+
+            <a th:href="@{/stock-v1/all-stock}"
+               class="btn btn-secondary">
+                Cancel
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+</body>
+</html>

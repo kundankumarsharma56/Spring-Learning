@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Book Management | Dashboard</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<div class="background-animation">
+    <div class="bubble bubble-one"></div>
+    <div class="bubble bubble-two"></div>
+    <div class="bubble bubble-three"></div>
+</div>
+
+<header class="navbar">
+    <div class="logo">
+        <span class="logo-icon">B</span>
+        <span>Book<span class="logo-highlight">Shelf</span></span>
+    </div>
+
+    <nav>
+        <a th:href="@{/books-store/book}" class="nav-link active">
+            Home
+        </a>
+
+        <a th:href="@{/books-store/add}" class="nav-link">
+            Add Book
+        </a>
+    </nav>
+</header>
+
+<main class="container">
+
+    <!-- Dashboard Heading -->
+    <section class="hero-section">
+
+        <div class="hero-content">
+            <span class="eyebrow">BOOK MANAGEMENT SYSTEM</span>
+
+            <h1>
+                Manage Your
+                <span class="gradient-text">Book Collection</span>
+            </h1>
+
+            <p>
+                Organize, explore and manage your books
+                from one beautiful dashboard.
+            </p>
+
+            <a th:href="@{/books-store/add}" class="primary-button">
+                <span>+</span> Add New Book
+            </a>
+        </div>
+
+        <div class="hero-illustration">
+            <div class="book-illustration">
+                <div class="book book-one"></div>
+                <div class="book book-two"></div>
+                <div class="book book-three"></div>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Statistics -->
+    <section class="stats-section">
+
+        <div class="stat-card">
+            <div class="stat-icon">📚</div>
+
+            <div>
+                <p>Total Books</p>
+
+                <h2 th:text="${#lists.size(books)}">0</h2>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">✍️</div>
+
+            <div>
+                <p>Collection Status</p>
+                <h2>Active</h2>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">📖</div>
+
+            <div>
+                <p>Library</p>
+                <h2>My Shelf</h2>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Book List -->
+    <section class="books-section">
+
+        <div class="section-heading">
+
+            <div>
+                <span class="eyebrow">YOUR COLLECTION</span>
+                <h2>All Books</h2>
+                <p>Explore your saved book collection.</p>
+            </div>
+
+            <a th:href="@{/books-store/add}" class="secondary-button">
+                + Add Book
+            </a>
+
+        </div>
+
+        <!-- Empty State -->
+        <div class="empty-state"
+             th:if="${#lists.isEmpty(books)}">
+
+            <div class="empty-icon">📚</div>
+
+            <h3>No Books Available</h3>
+
+            <p>
+                Your book collection is currently empty.
+                Add your first book to get started.
+            </p>
+
+            <a th:href="@{/books-store/add}" class="primary-button">
+                Add Your First Book
+            </a>
+
+        </div>
+
+        <!-- Book Table -->
+        <div class="table-wrapper"
+             th:unless="${#lists.isEmpty(books)}">
+
+            <table class="book-table">
+
+                <thead>
+                <tr>
+                    <th>Book ID</th>
+                    <th>Book Name</th>
+                    <th>Author Name</th>
+                    <th>Book Price</th>
+                    <th>Book Description</th>
+                    <th>Book Image</th>
+                    <th>Status</th>
+                </tr>
+                </thead>
+
+                <tbody>
+
+                <tr th:each="book : ${books}">
+
+                    <td>
+                        <span class="book-id"
+                              th:text="${book.bookId}">
+                            1
+                        </span>
+                    </td>
+
+                    <td>
+                        <div class="book-name-cell">
+                            <div class="mini-book-icon">📕</div>
+
+                            <strong th:text="${book.bookName}">
+                                Java Programming
+                            </strong>
+                        </div>
+                    </td>
+
+                    <td th:text="${book.authorName}">
+                        Author Name
+                    </td>
+
+                    <td class="price-cell">
+                        ₹ <span th:text="${#numbers.formatDecimal(book.bookPrice, 1, 2)}">500.00</span>
+                    </td>
+
+                    <!-- Book Description -->
+                    <td th:text="${book.bookDescription}">
+                        Book Description
+                    </td>
+
+                    <!-- Book Image -->
+                    <td>
+                        <img th:if="${book.bookImg != null}"
+                             th:src="@{/books-store/image/{id}(id=${book.bookId})}"
+                             alt="Book Cover"
+                             class="book-cover">
+
+                        <span th:if="${book.bookImg == null}">
+        No Image
+    </span>
+                    </td>
+
+                    <td>
+                        <span class="status-badge">
+                            Available
+                        </span>
+                    </td>
+
+                </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+    <footer class="footer">
+        <p>© 2026 BookShelf. Book Management System.</p>
+        <p>Built with Spring Boot and Thymeleaf</p>
+    </footer>
+
+</main>
+
+</body>
+</html>
